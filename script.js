@@ -1,4 +1,7 @@
 document.addEventListener('DOMContentLoaded', () => {
+    const startScreen = document.getElementById('startScreen');
+    const questionScreen = document.getElementById('questionScreen');
+    const startBtn = document.getElementById('startBtn');
     const yesBtn = document.getElementById('yesBtn');
     const noBtn = document.getElementById('noBtn');
     const question = document.getElementById('question');
@@ -6,7 +9,22 @@ document.addEventListener('DOMContentLoaded', () => {
     const successMessage = document.getElementById('successMessage');
     const bgMusic = document.getElementById('bgMusic');
     const successSound = document.getElementById('successSound');
-    const container = document.querySelector('.container');
+    const dragon = document.getElementById('dragon'); // Dragon Element
+    const messageContainer = document.getElementById('messageContainer');
+
+    // Start Button Logic
+    if (startBtn) {
+        startBtn.addEventListener('click', () => {
+            startScreen.style.display = 'none';
+            questionScreen.style.display = 'flex';
+            
+            // Play music on start
+            if (bgMusic) {
+                bgMusic.volume = 0.3;
+                bgMusic.play().catch(e => console.log("Audio play failed:", e));
+            }
+        });
+    }
 
     // URL Param Logic
     const urlParams = new URLSearchParams(window.location.search);
@@ -17,14 +35,14 @@ document.addEventListener('DOMContentLoaded', () => {
 
     // No Button Logic
     const noTexts = [
-        "(NIE) Na pewno? 🥺",
-        "(NIE) Zastanów się jeszcze raz",
-        "(NIE) ALE SERIO 👀",
-        "(NIE) pLOSsEEe ❤️",
-        "(NIE) Ostatnia szansa 😏",
-        "(NIE) No weź no 😭",
-        "(NIE) Tam na dole jest inny przycisk 💔",
-        "(NIE) Przemyśl to 🤔"
+        "Takiego cute smoka mam dla Ciebie 🐉 Na pewno nie?",
+        "Zastanów się jeszcze raz 🥺",
+        "ALE SERIO 👀",
+        "pLOSsEEe ❤️",
+        "Ostatnia szansa 😏",
+        "No weź no 😭",
+        "Tam na dole jest inny przycisk 💔",
+        "Przemyśl to 🤔"
     ];
     let noClickCount = 0;
     
@@ -43,9 +61,19 @@ document.addEventListener('DOMContentLoaded', () => {
     noBtn.addEventListener('click', () => {
         noClickCount++;
         
-        // Change text
-        const textIndex = Math.min(noClickCount, noTexts.length - 1);
-        noBtn.innerText = noTexts[textIndex];
+        // Show Dragon on first click
+        if (noClickCount === 1) {
+            if (dragon) dragon.classList.add('visible');
+            if (messageContainer) messageContainer.classList.add('visible');
+        }
+
+        // Change text in message container
+        const textIndex = Math.min(noClickCount - 1, noTexts.length - 1); // Adjust index since we shifted content logic
+        if (noClickCount === 1) {
+             messageContainer.innerText = noTexts[0];
+        } else {
+             messageContainer.innerText = noTexts[Math.min(noClickCount - 1, noTexts.length - 1)];
+        }
 
         // Move button randomly
         moveNoButton();
@@ -88,7 +116,7 @@ document.addEventListener('DOMContentLoaded', () => {
         }
         
         // Hide initial container content to focus on success
-        container.style.display = 'none';
+        questionScreen.style.display = 'none';
     });
 
     // Floating Hearts
@@ -105,7 +133,7 @@ document.addEventListener('DOMContentLoaded', () => {
         }, 7000); // Cleanup
     }
 
-    setInterval(createHeart, 800);
+    setInterval(createHeart, 300);
 
     // Confetti
     function createConfettiExplosion() {

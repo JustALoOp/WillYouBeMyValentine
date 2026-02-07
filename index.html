@@ -10,12 +10,21 @@
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
-    <div class="container">
+    <!-- Start Screen -->
+    <div class="container" id="startScreen">
+        <h1>Ej mam pytanie ważne... 💌</h1>
+        <button id="startBtn" style="font-size: 2rem; padding: 15px 60px;">No?</button>
+    </div>
+
+    <!-- Question Screen (initially hidden) -->
+    <div class="container" id="questionScreen" style="display: none;">
         <h1 id="question">Czy zostaniesz moją walentynką? 💘</h1>
+        <div id="messageContainer"></div>
         <div class="buttons">
             <button id="yesBtn">❤️ TAK</button>
             <button id="noBtn">💔 NIE</button>
         </div>
+        <img id="dragon" src="assets/cute_dragon.png" alt="Cute Dragon">
     </div>
     
     <!-- Audio elements -->
