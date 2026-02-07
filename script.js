@@ -50,9 +50,38 @@ document.addEventListener('DOMContentLoaded', () => {
         const maxX = window.innerWidth - noBtn.offsetWidth;
         const maxY = window.innerHeight - noBtn.offsetHeight;
         
-        const randomX = Math.random() * maxX;
-        const randomY = Math.random() * maxY;
+        let randomX, randomY;
+        let safe = false;
         
+        // Dragon Dimensions (approx based on CSS)
+        const dragonWidth = 250;
+        const dragonHeight = 250; 
+        
+        while (!safe) {
+            randomX = Math.random() * maxX;
+            randomY = Math.random() * maxY;
+            
+            // Check if overlaps with dragon (Bottom-Right corner)
+            // Dragon is fixed at bottom right
+            const dragonLeftX = window.innerWidth - dragonWidth;
+            const dragonTopY = window.innerHeight - dragonHeight;
+            
+            const overlapsDragon = (randomX + noBtn.offsetWidth > dragonLeftX) && (randomY + noBtn.offsetHeight > dragonTopY);
+            
+            // Also avoid the Yes Button if possible (simple check)
+            const yesRect = yesBtn.getBoundingClientRect();
+            const overlapsYes = (
+                randomX < yesRect.right + 20 &&
+                randomX + noBtn.offsetWidth > yesRect.left - 20 &&
+                randomY < yesRect.bottom + 20 &&
+                randomY + noBtn.offsetHeight > yesRect.top - 20
+            );
+
+            if (!overlapsDragon && !overlapsYes) {
+                safe = true;
+            }
+        }
+
         noBtn.style.position = 'fixed'; // Use fixed to position relative to viewport
         noBtn.style.left = `${randomX}px`;
         noBtn.style.top = `${randomY}px`;
