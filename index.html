@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Zostaniesz moją walentynką? 💘</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Indie+Flower&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <h1 id="question">Czy zostaniesz moją walentynką? 💘</h1>
+        <div class="buttons">
+            <button id="yesBtn">❤️ TAK</button>
+            <button id="noBtn">💔 NIE</button>
+        </div>
+    </div>
+    
+    <!-- Audio elements -->
+    <audio id="bgMusic" loop>
+        <source src="assets/bg-music.mp3" type="audio/mpeg">
+    </audio>
+    <audio id="successSound">
+        <source src="assets/success.mp3" type="audio/mpeg">
+    </audio>
+
+    <!-- Success Container -->
+    <div id="successContainer" class="success-container">
+        <div id="successMessage" class="success-message">YAY!! 💖 Wiedziałem!!!</div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
